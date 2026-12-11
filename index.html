@@ -2106,39 +2106,56 @@
       border-radius: 22px;
     }
 
-    /* Stage 2: Silky Apple Music Fullscreen Glass Stage (Symmetrical expansion from bottom-center) */
+    /* Stage 2: Borderless Fullscreen Canvas directly on living blurred background */
     body[data-stage="2"] .player-deck {
       left: 50%;
-      bottom: 32px;
-      width: min(1240px, calc(100vw - 64px));
-      height: calc(100vh - 80px);
-      height: calc(100dvh - 80px);
-      padding: clamp(28px, 3.8vw, 52px) clamp(32px, 4.6vw, 64px);
-      border-radius: 28px;
-      background: rgba(16, 18, 22, 0.64);
-      backdrop-filter: blur(42px) saturate(1.3);
-      -webkit-backdrop-filter: blur(42px) saturate(1.3);
-      border: 1px solid rgba(234, 229, 220, 0.14);
-      box-shadow: 0 36px 120px rgba(0, 0, 0, 0.72);
+      bottom: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      padding: clamp(32px, 5vh, 60px) clamp(32px, 6vw, 88px);
+      border-radius: 0;
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border-color: transparent;
+      box-shadow: none;
     }
 
     body[data-stage="2"] .player-shell {
       display: grid;
-      grid-template-columns: minmax(300px, 0.95fr) minmax(320px, 1.05fr);
-      gap: 3vw;
+      grid-template-columns: minmax(310px, 0.92fr) minmax(340px, 1.08fr);
+      gap: clamp(32px, 5vw, 76px);
       align-items: center;
+      max-width: 1320px;
+      margin: 0 auto;
     }
 
     body[data-stage="2"] .player-left-pane {
       align-items: center;
       text-align: center;
-      max-width: 440px;
+      max-width: 420px;
       margin: 0 auto;
     }
 
     body[data-stage="2"] .am-artwork-wrap {
       display: block;
-      animation: amContentReveal 680ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both;
+      width: min(330px, 38vh, 27vw);
+      border-radius: 22px;
+      box-shadow:
+        0 40px 95px rgba(0, 0, 0, 0.78),
+        0 14px 32px rgba(0, 0, 0, 0.56),
+        0 0 0 1px rgba(255, 255, 255, 0.16),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      animation: amContentReveal 680ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
+    }
+
+    body[data-stage="2"] .am-artwork-wrap.is-playing {
+      transform: scale(1.02) translateY(-4px);
+      box-shadow:
+        0 48px 110px rgba(0, 0, 0, 0.84),
+        0 18px 42px rgba(201, 59, 43, 0.24),
+        0 0 0 1px rgba(255, 255, 255, 0.2);
     }
 
     body[data-stage="2"] .player-main {
@@ -2162,26 +2179,27 @@
       font-size: clamp(26px, 2.4vw, 36px);
       font-weight: 700;
       letter-spacing: 0.02em;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
     }
 
     body[data-stage="2"] .player-subtitle {
       padding-left: 0;
       font-size: 15px;
-      color: rgba(234, 229, 220, 0.68);
+      color: rgba(234, 229, 220, 0.72);
     }
 
     body[data-stage="2"] .player-progress-row {
       width: 100%;
-      margin-top: 20px;
+      margin-top: 22px;
       order: 2;
     }
 
     body[data-stage="2"] .player-controls-wrap {
       order: 3;
-      margin-top: 10px;
+      margin-top: 14px;
       width: 100%;
       justify-content: center;
-      gap: 24px;
+      gap: 20px;
     }
 
     body[data-stage="2"] .player-aux {
@@ -2189,6 +2207,39 @@
       flex-direction: row;
       align-items: center;
       gap: 18px;
+    }
+
+    /* Sculpted Soft-Neumorphic Floating Controls */
+    body[data-stage="2"] .aux-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow:
+        0 14px 30px rgba(0, 0, 0, 0.52),
+        0 4px 10px rgba(0, 0, 0, 0.35),
+        inset 0 1px 1px rgba(255, 255, 255, 0.28);
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, background 220ms ease;
+    }
+
+    body[data-stage="2"] .aux-btn:hover {
+      transform: translateY(-2px) scale(1.06);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.06));
+      box-shadow:
+        0 18px 36px rgba(0, 0, 0, 0.62),
+        inset 0 1px 2px rgba(255, 255, 255, 0.38);
+    }
+
+    body[data-stage="2"] .aux-btn.is-active {
+      color: var(--amber);
+      border-color: rgba(200, 155, 84, 0.45);
     }
 
     body[data-stage="2"] .am-prev-btn {
@@ -2200,29 +2251,45 @@
     }
 
     body[data-stage="2"] .play-disc {
-      width: 72px;
-      height: 72px;
-      background: var(--ink);
+      width: 78px;
+      height: 78px;
+      background: linear-gradient(145deg, #f6f1e9 0%, #d5cdc0 100%);
       color: var(--ground);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow:
+        0 22px 48px rgba(0, 0, 0, 0.64),
+        0 0 38px rgba(201, 59, 43, 0.25),
+        inset 0 2px 3px rgba(255, 255, 255, 0.85);
+    }
+
+    body[data-stage="2"] .play-disc:hover {
+      transform: translateY(-2px) scale(1.06) !important;
+      box-shadow:
+        0 26px 56px rgba(0, 0, 0, 0.72),
+        0 0 46px rgba(201, 59, 43, 0.36),
+        inset 0 2px 3px rgba(255, 255, 255, 0.92);
     }
 
     body[data-stage="2"] .play-disc svg {
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
     }
 
     body[data-stage="2"] .am-right-pane {
       display: flex;
-      padding-top: 8px;
-      padding-bottom: 8px;
-      gap: 22px;
-      animation: amContentReveal 720ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both;
+      padding-left: 0;
+      border-left: none;
+      padding-top: 0;
+      padding-bottom: 0;
+      gap: 20px;
+      height: min(680px, 82vh);
+      animation: amContentReveal 720ms cubic-bezier(0.22, 1, 0.36, 1) 260ms both;
     }
 
     .am-story-block {
       padding-left: 16px;
       border-left: 2px solid var(--ember);
+      flex-shrink: 0;
     }
 
     .am-story-kicker {
@@ -2231,111 +2298,186 @@
       letter-spacing: 0.22em;
       color: var(--amber);
       text-transform: uppercase;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .am-story-text {
       font-family: var(--font-serif);
-      font-size: clamp(16px, 1.35vw, 21px);
-      line-height: 1.7;
+      font-size: clamp(15px, 1.25vw, 18px);
+      line-height: 1.65;
       font-weight: 300;
       color: var(--ink);
     }
 
-    .am-queue-wrap {
+    /* CD Jewel-Case Counter Shelf (Auto-Gliding Square Grid) */
+    .cd-shelf-viewport {
       flex: 1;
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    }
+
+    .cd-shelf-track {
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      animation: cdShelfDriftY 36s linear infinite;
+      will-change: transform;
     }
 
-    .am-queue-label {
-      font-family: var(--font-sans);
-      font-size: 11px;
-      letter-spacing: 0.22em;
-      color: var(--muted);
-      text-transform: uppercase;
-      margin-bottom: 12px;
+    .cd-shelf-viewport:hover .cd-shelf-track {
+      animation-play-state: paused;
     }
 
-    .am-queue-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+    @keyframes cdShelfDriftY {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(0, -50%, 0); }
     }
 
-    .am-queue-list .track-row {
+    @keyframes cdShelfDriftX {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+
+    .cd-grid-half {
       display: grid;
-      grid-template-columns: 42px 1fr auto;
-      align-items: center;
-      gap: 14px;
-      padding: 10px 14px !important;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid transparent;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      padding: 12px 10px 22px;
+    }
+
+    .cd-case {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      overflow: hidden;
       cursor: pointer;
-      transition: background-color 200ms ease, border-color 200ms ease, transform 200ms ease;
+      background: #14161b;
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.62),
+        0 6px 14px rgba(0, 0, 0, 0.45),
+        0 0 0 1px rgba(255, 255, 255, 0.14);
+      transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 340ms ease;
     }
 
-    .am-queue-list .track-row::before {
-      display: none !important;
+    /* Translucent plastic CD jewel-case spine on left edge */
+    .cd-case::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 12px;
+      z-index: 3;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0.18) 0px,
+          rgba(255, 255, 255, 0.18) 2px,
+          rgba(0, 0, 0, 0.25) 2px,
+          rgba(0, 0, 0, 0.25) 4px
+        );
+      border-right: 1px solid rgba(255, 255, 255, 0.22);
+      pointer-events: none;
     }
 
-    .am-queue-list .track-row:hover {
-      background: rgba(255, 255, 255, 0.06);
+    /* Subtle glass case specular reflection */
+    .cd-case::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      background: linear-gradient(
+        132deg,
+        rgba(255, 255, 255, 0.2) 0%,
+        rgba(255, 255, 255, 0.04) 32%,
+        transparent 52%,
+        rgba(0, 0, 0, 0.16) 100%
+      );
+      pointer-events: none;
     }
 
-    .am-queue-list .track-row.is-active {
-      background: rgba(201, 59, 43, 0.14);
-      border-color: rgba(201, 59, 43, 0.34);
+    .cd-case:hover {
+      transform: translateY(-5px) scale(1.025);
+      box-shadow:
+        0 28px 56px rgba(0, 0, 0, 0.76),
+        0 0 0 1px rgba(255, 255, 255, 0.28);
     }
 
-    .track-thumb {
-      width: 42px;
-      height: 42px;
-      border-radius: 8px;
+    .cd-case.is-active {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow:
+        0 26px 56px rgba(0, 0, 0, 0.76),
+        0 0 32px rgba(201, 59, 43, 0.34),
+        0 0 0 1.5px rgba(201, 59, 43, 0.78);
+    }
+
+    .cd-case-img {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
+      display: block;
+      transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .track-meta {
-      min-width: 0;
+    .cd-case:hover .cd-case-img {
+      transform: scale(1.05);
+    }
+
+    .cd-case-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      z-index: 4;
+      padding: 28px 14px 12px 22px;
+      background: linear-gradient(180deg, rgba(13, 14, 17, 0) 0%, rgba(13, 14, 17, 0.88) 100%);
       display: flex;
-      flex-direction: column;
-      gap: 2px;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
     }
 
-    .am-queue-list .track-title {
-      font-size: 16px !important;
-      line-height: 1.3 !important;
-      color: var(--ink);
+    .cd-case-info {
+      min-width: 0;
     }
 
-    .track-sub {
+    .cd-case-num {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      color: var(--amber);
+      margin-bottom: 2px;
+    }
+
+    .cd-case-title {
+      display: block;
       font-family: var(--font-serif);
-      font-size: 12px;
-      color: var(--muted);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .am-queue-list .track-dur {
+    .cd-case-dur {
       font-family: var(--font-sans);
-      font-size: 12px !important;
-      color: var(--muted);
+      font-size: 11px;
+      color: rgba(234, 229, 220, 0.7);
+      flex-shrink: 0;
     }
 
     .am-footer-bar {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      padding-top: 14px;
-      border-top: 1px solid rgba(234, 229, 220, 0.1);
+      justify-content: flex-end;
+      padding-top: 4px;
       font-family: var(--font-sans);
       font-size: 11px;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.18em;
       color: var(--muted);
+      flex-shrink: 0;
     }
 
     .am-footer-links {
@@ -2698,16 +2840,18 @@
         margin-top: 2px !important;
       }
 
-      /* Mobile Stage 2: Native Fullscreen Apple Music Sheet (Pinned Player Top + Scrollable Queue Bottom) */
+      /* Mobile Stage 2: Borderless Pinned Top Player + Horizontal Slow-Gliding CD Counter */
       body[data-stage="2"] .player-deck {
         left: 0 !important;
         bottom: 0 !important;
         width: 100vw !important;
-        height: calc(100dvh - 46px) !important;
+        height: 100dvh !important;
         transform: none !important;
-        padding: 10px 18px max(14px, env(safe-area-inset-bottom)) !important;
-        border-radius: 26px 26px 0 0 !important;
-        border-bottom: none !important;
+        padding: max(18px, env(safe-area-inset-top)) 18px max(16px, env(safe-area-inset-bottom)) !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
       }
 
       body[data-stage="2"] .player-sheet-handle {
@@ -2718,11 +2862,10 @@
         display: flex !important;
         flex-direction: column !important;
         height: 100% !important;
-        gap: 12px !important;
+        gap: 14px !important;
         overflow: hidden !important;
       }
 
-      /* Pinned Top Player Section: NEVER scrolls away or gets covered */
       body[data-stage="2"] .player-left-pane {
         flex-shrink: 0 !important;
         max-width: 100% !important;
@@ -2733,19 +2876,16 @@
         border-bottom: 1px solid rgba(234, 229, 220, 0.1);
       }
 
-      body[data-stage="2"] .player-top-label {
-        display: none !important;
-      }
-
       body[data-stage="2"] .am-artwork-wrap {
         display: none !important;
       }
 
       body[data-stage="2"] .mini-thumb {
         display: block !important;
-        width: 68px !important;
-        height: 68px !important;
+        width: 72px !important;
+        height: 72px !important;
         border-radius: 14px !important;
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
       }
 
       body[data-stage="2"] .player-main {
@@ -2780,38 +2920,35 @@
 
       body[data-stage="2"] .player-controls-wrap {
         order: 3 !important;
-        margin-top: 10px !important;
-        gap: 18px !important;
+        margin-top: 12px !important;
+        gap: 16px !important;
         justify-content: center !important;
       }
 
+      body[data-stage="2"] .aux-btn {
+        width: 42px !important;
+        height: 42px !important;
+      }
+
       body[data-stage="2"] .play-disc {
-        width: 52px !important;
-        height: 52px !important;
+        width: 58px !important;
+        height: 58px !important;
       }
 
       body[data-stage="2"] .play-disc svg {
-        width: 20px !important;
-        height: 20px !important;
+        width: 22px !important;
+        height: 22px !important;
       }
 
-      /* Scrollable Bottom Queue & Story Section */
       body[data-stage="2"] .am-right-pane {
         flex: 1 !important;
         min-height: 0 !important;
+        height: auto !important;
         display: flex !important;
         flex-direction: column !important;
-        padding-left: 0 !important;
-        border-left: none !important;
-        border-top: none !important;
-        padding-top: 0 !important;
-        gap: 10px !important;
+        justify-content: space-between !important;
+        gap: 12px !important;
         overflow: hidden !important;
-      }
-
-      .am-story-block {
-        flex-shrink: 0;
-        padding-left: 12px;
       }
 
       .am-story-text {
@@ -2819,43 +2956,34 @@
         line-height: 1.5 !important;
       }
 
-      .am-queue-wrap {
+      .cd-shelf-viewport {
         flex: 1 !important;
-        min-height: 0 !important;
+        display: flex;
+        align-items: center;
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      }
+
+      .cd-shelf-track {
+        flex-direction: row !important;
+        animation: cdShelfDriftX 28s linear infinite !important;
+      }
+
+      .cd-grid-half {
         display: flex !important;
-        flex-direction: column !important;
-        justify-content: flex-start !important;
-        overflow: hidden !important;
+        flex-direction: row !important;
+        gap: 14px !important;
+        padding: 8px 14px 8px 0 !important;
       }
 
-      .am-queue-list {
-        flex: 1 !important;
-        min-height: 0 !important;
-        overflow-y: auto !important;
-        -webkit-overflow-scrolling: touch;
-        padding-bottom: 6px;
-      }
-
-      .am-queue-list .track-row {
-        grid-template-columns: 38px 1fr auto !important;
-        gap: 10px !important;
-        padding: 8px 10px !important;
-      }
-
-      .track-thumb {
-        width: 38px !important;
-        height: 38px !important;
-      }
-
-      .am-queue-list .track-title {
-        font-size: 14px !important;
+      .cd-case {
+        width: 152px !important;
+        height: 152px !important;
+        flex-shrink: 0 !important;
       }
 
       .am-footer-bar {
-        flex-shrink: 0;
-        flex-wrap: wrap;
-        gap: 8px;
-        padding-top: 10px;
+        justify-content: center;
         font-size: 10px;
       }
     }
@@ -3095,61 +3223,164 @@
         </div>
       </div>
 
-      <!-- APPLE MUSIC RIGHT PANE: STORY & UP NEXT QUEUE -->
+      <!-- RIGHT PANE: STORY NOTE & AUTO-GLIDING CD JEWEL-CASE COUNTER -->
       <div class="am-right-pane">
         <div class="am-story-block">
           <div class="am-story-kicker" id="radioStoryKicker">TRACK NOTE · 01</div>
           <p class="am-story-text" id="radioStoryText">嘎尔莫波，比山顶近，比山脚远。风会给你描绘大凉山的样子，星空下的火把一直照亮着未来。</p>
         </div>
 
-        <div class="am-queue-wrap" id="tracklist">
-          <div class="am-queue-label">UP NEXT · 网易云音乐直连</div>
-          <ul class="am-queue-list" id="tracklistEl">
-            <li class="track-row is-active" data-track="0" tabindex="0">
-              <img class="track-thumb" src="https://p3.music.126.net/adZsFkB4WO0izq4wUv6VZQ==/109951171902097079.jpg" alt="伴山" />
-              <div class="track-meta">
-                <span class="track-title">伴山</span>
-                <span class="track-sub">嘎尔莫波 — 比山顶近，比山脚远</span>
+        <div class="cd-shelf-viewport" id="tracklist">
+          <div class="cd-shelf-track" id="tracklistEl">
+            <div class="cd-grid-half">
+              <div class="cd-case track-row is-active" data-track="0" tabindex="0" role="button" aria-label="播放 伴山">
+                <img class="cd-case-img" src="https://p3.music.126.net/adZsFkB4WO0izq4wUv6VZQ==/109951171902097079.jpg" alt="伴山" />
+                <div class="cd-case-overlay">
+                  <div class="cd-case-info"><span class="cd-case-num">01</span><span class="cd-case-title">伴山</span></div>
+                  <span class="cd-case-dur">03:04</span>
+                </div>
               </div>
-              <span class="track-dur">03:04</span>
-            </li>
-            <li class="track-row" data-track="1" tabindex="0">
-              <img class="track-thumb" src="https://p4.music.126.net/U4GsPKdeL2fJ_LdpAlJWJw==/109951169690630336.jpg" alt="不满足" />
-              <div class="track-meta">
-                <span class="track-title">不满足</span>
-                <span class="track-sub">Even when I'm with my Boo</span>
+              <div class="cd-case track-row" data-track="1" tabindex="0" role="button" aria-label="播放 不满足">
+                <img class="cd-case-img" src="https://p4.music.126.net/U4GsPKdeL2fJ_LdpAlJWJw==/109951169690630336.jpg" alt="不满足" />
+                <div class="cd-case-overlay">
+                  <div class="cd-case-info"><span class="cd-case-num">02</span><span class="cd-case-title">不满足</span></div>
+                  <span class="cd-case-dur">01:53</span>
+                </div>
               </div>
-              <span class="track-dur">01:53</span>
-            </li>
-            <li class="track-row" data-track="2" tabindex="0">
-              <img class="track-thumb" src="https://p4.music.126.net/2urvaKEAyGf1W-iPc9snVQ==/109951169995295268.jpg" alt="救赎" />
-              <div class="track-meta">
-                <span class="track-title">救赎</span>
-                <span class="track-sub">写给差点放弃音乐的那个夜晚</span>
+              <div class="cd-case track-row" data-track="2" tabindex="0" role="button" aria-label="播放 救赎">
+                <img class="cd-case-img" src="https://p4.music.126.net/2urvaKEAyGf1W-iPc9snVQ==/109951169995295268.jpg" alt="救赎" />
+                <div class="cd-case-overlay">
+                  <div class="cd-case-info"><span class="cd-case-num">03</span><span class="cd-case-title">救赎</span></div>
+                  <span class="cd-case-dur">02:48</span>
+                </div>
               </div>
-              <span class="track-dur">02:48</span>
-            </li>
-            <li class="track-row" data-track="3" tabindex="0">
-              <img class="track-thumb" src="https://p3.music.126.net/2urvaKEAyGf1W-iPc9snVQ==/109951169995295268.jpg" alt="惹达" />
-              <div class="track-meta">
-                <span class="track-title">惹达 (<span class="yi-inline">ꌺꄿ</span>)</span>
-                <span class="track-sub">想成为一个能撑起一片天的人</span>
+              <div class="cd-case track-row" data-track="3" tabindex="0" role="button" aria-label="播放 惹达">
+                <img class="cd-case-img" src="https://p3.music.126.net/2urvaKEAyGf1W-iPc9snVQ==/109951169995295268.jpg" alt="惹达" />
+                <div class="cd-case-overlay">
+                  <div class="cd-case-info"><span class="cd-case-num">04</span><span class="cd-case-title">惹达 (<span class="yi-inline">ꌺꄿ</span>)</span></div>
+                  <span class="cd-case-dur">02:48</span>
+                </div>
               </div>
-              <span class="track-dur">02:48</span>
-            </li>
-            <li class="track-row" data-track="4" tabindex="0">
-              <img class="track-thumb" src="https://p4.music.126.net/Hs5HMmlCSlbLYcHUqUBpGQ==/109951172310114274.jpg" alt="midnight radio" />
-              <div class="track-meta">
-                <span class="track-title">midnight radio</span>
-                <span class="track-sub">凉山雷波 ⇄ 成都</span>
+              <div class="cd-case track-row" data-track="4" tabindex="0" role="button" aria-label="播放 midnight radio">
+                <img class="cd-case-img" src="https://p4.music.126.net/Hs5HMmlCSlbLYcHUqUBpGQ==/109951172310114274.jpg" alt="midnight radio" />
+                <div class="cd-case-overlay">
+                  <div class="cd-case-info"><span class="cd-case-num">05</span><span class="cd-case-title">midnight radio</span></div>
+                  <span class="cd-case-dur">01:53</span>
+                </div>
               </div>
-              <span class="track-dur">01:53</span>
-            </li>
-          </ul>
+              <div class="cd-case track-row is-active" data-track="0" tabindex="0" role="button" aria-label="播放 伴山">
+                <img class="cd-case-img" src="https://p3.music.126.net/adZsFkB4WO0izq4wUv6VZQ==/109951171902097079.jpg" alt="伴山" />
+                <div class="cd-case-overlay">
+                  <div class="cd-case-info"><span class="cd-case-num">01</span><span class="cd-case-title">伴山</span></div>
+                  <span class="cd-case-dur">03:04</span>
+                </div>
+              </div>
+              <div class="cd-case track-row" data-track="1" tabindex="0" role="button" aria-label="播放 不满足">
+                <img class="cd-case-img" src="https://p4.music.126.net/U4GsPKdeL2fJ_LdpAlJWJw==/109951169690630336.jpg" alt="不满足" />
+                <div class="cd-case-overlay">
+                  <div class="cd-case-info"><span class="cd-case-num">02</span><span class="cd-case-title">不满足</span></div>
+                  <span class="cd-case-dur">01:53</span>
+                </div>
+              </div>
+              <div class="cd-case track-row" data-track="2" tabindex="0" role="button" aria-label="播放 救赎">
+                <img class="cd-case-img" src="https://p4.music.126.net/2urvaKEAyGf1W-iPc9snVQ==/109951169995295268.jpg" alt="救赎" />
+                <div class="cd-case-overlay">
+                  <div class="cd-case-info"><span class="cd-case-num">03</span><span class="cd-case-title">救赎</span></div>
+                  <span class="cd-case-dur">02:48</span>
+                </div>
+              </div>
+              <div class="cd-case track-row" data-track="3" tabindex="0" role="button" aria-label="播放 惹达">
+                <img class="cd-case-img" src="https://p3.music.126.net/2urvaKEAyGf1W-iPc9snVQ==/109951169995295268.jpg" alt="惹达" />
+                <div class="cd-case-overlay">
+                  <div class="cd-case-info"><span class="cd-case-num">04</span><span class="cd-case-title">惹达 (<span class="yi-inline">ꌺꄿ</span>)</span></div>
+                  <span class="cd-case-dur">02:48</span>
+                </div>
+              </div>
+              <div class="cd-case track-row" data-track="4" tabindex="0" role="button" aria-label="播放 midnight radio">
+                <img class="cd-case-img" src="https://p4.music.126.net/Hs5HMmlCSlbLYcHUqUBpGQ==/109951172310114274.jpg" alt="midnight radio" />
+                <div class="cd-case-overlay">
+                  <div class="cd-case-info"><span class="cd-case-num">05</span><span class="cd-case-title">midnight radio</span></div>
+                  <span class="cd-case-dur">01:53</span>
+                </div>
+              </div>
+            </div>
+            <!-- Seamless duplicate half for infinite glide -->
+            <div class="cd-grid-half" aria-hidden="true">
+              <div class="cd-case track-row is-active" data-track="0">
+                <img class="cd-case-img" src="https://p3.music.126.net/adZsFkB4WO0izq4wUv6VZQ==/109951171902097079.jpg" alt="" />
+                <div class="cd-case-overlay">
+                  <div class="cd-case-info"><span class="cd-case-num">01</span><span class="cd-case-title">伴山</span></div>
+                  <span class="cd-case-dur">03:04</span>
+                </div>
+              </div>
+              <div class="cd-case track-row" data-track="1">
+                <img class="cd-case-img" src="https://p4.music.126.net/U4GsPKdeL2fJ_LdpAlJWJw==/109951169690630336.jpg" alt="" />
+                <div class="cd-case-overlay">
+                  <div class="cd-case-info"><span class="cd-case-num">02</span><span class="cd-case-title">不满足</span></div>
+                  <span class="cd-case-dur">01:53</span>
+                </div>
+              </div>
+              <div class="cd-case track-row" data-track="2">
+                <img class="cd-case-img" src="https://p4.music.126.net/2urvaKEAyGf1W-iPc9snVQ==/109951169995295268.jpg" alt="" />
+                <div class="cd-case-overlay">
+                  <div class="cd-case-info"><span class="cd-case-num">03</span><span class="cd-case-title">救赎</span></div>
+                  <span class="cd-case-dur">02:48</span>
+                </div>
+              </div>
+              <div class="cd-case track-row" data-track="3">
+                <img class="cd-case-img" src="https://p3.music.126.net/2urvaKEAyGf1W-iPc9snVQ==/109951169995295268.jpg" alt="" />
+                <div class="cd-case-overlay">
+                  <div class="cd-case-info"><span class="cd-case-num">04</span><span class="cd-case-title">惹达 (<span class="yi-inline">ꌺꄿ</span>)</span></div>
+                  <span class="cd-case-dur">02:48</span>
+                </div>
+              </div>
+              <div class="cd-case track-row" data-track="4">
+                <img class="cd-case-img" src="https://p4.music.126.net/Hs5HMmlCSlbLYcHUqUBpGQ==/109951172310114274.jpg" alt="" />
+                <div class="cd-case-overlay">
+                  <div class="cd-case-info"><span class="cd-case-num">05</span><span class="cd-case-title">midnight radio</span></div>
+                  <span class="cd-case-dur">01:53</span>
+                </div>
+              </div>
+              <div class="cd-case track-row is-active" data-track="0">
+                <img class="cd-case-img" src="https://p3.music.126.net/adZsFkB4WO0izq4wUv6VZQ==/109951171902097079.jpg" alt="" />
+                <div class="cd-case-overlay">
+                  <div class="cd-case-info"><span class="cd-case-num">01</span><span class="cd-case-title">伴山</span></div>
+                  <span class="cd-case-dur">03:04</span>
+                </div>
+              </div>
+              <div class="cd-case track-row" data-track="1">
+                <img class="cd-case-img" src="https://p4.music.126.net/U4GsPKdeL2fJ_LdpAlJWJw==/109951169690630336.jpg" alt="" />
+                <div class="cd-case-overlay">
+                  <div class="cd-case-info"><span class="cd-case-num">02</span><span class="cd-case-title">不满足</span></div>
+                  <span class="cd-case-dur">01:53</span>
+                </div>
+              </div>
+              <div class="cd-case track-row" data-track="2">
+                <img class="cd-case-img" src="https://p4.music.126.net/2urvaKEAyGf1W-iPc9snVQ==/109951169995295268.jpg" alt="" />
+                <div class="cd-case-overlay">
+                  <div class="cd-case-info"><span class="cd-case-num">03</span><span class="cd-case-title">救赎</span></div>
+                  <span class="cd-case-dur">02:48</span>
+                </div>
+              </div>
+              <div class="cd-case track-row" data-track="3">
+                <img class="cd-case-img" src="https://p3.music.126.net/2urvaKEAyGf1W-iPc9snVQ==/109951169995295268.jpg" alt="" />
+                <div class="cd-case-overlay">
+                  <div class="cd-case-info"><span class="cd-case-num">04</span><span class="cd-case-title">惹达 (<span class="yi-inline">ꌺꄿ</span>)</span></div>
+                  <span class="cd-case-dur">02:48</span>
+                </div>
+              </div>
+              <div class="cd-case track-row" data-track="4">
+                <img class="cd-case-img" src="https://p4.music.126.net/Hs5HMmlCSlbLYcHUqUBpGQ==/109951172310114274.jpg" alt="" />
+                <div class="cd-case-overlay">
+                  <div class="cd-case-info"><span class="cd-case-num">05</span><span class="cd-case-title">midnight radio</span></div>
+                  <span class="cd-case-dur">01:53</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="am-footer-bar">
-          <span>ET · 28°N LIANGSHAN</span>
           <div class="am-footer-links">
             <a href="https://music.163.com/#/artist?id=52893692" target="_blank" rel="noopener noreferrer">NETEASE CLOUD ↗</a>
             <a href="mailto:contact@blackstar.music">CONTACT</a>
@@ -3544,8 +3775,9 @@
           amAmbientBg.style.backgroundImage = "url('" + t.cover + "')";
         }
 
-        trackRows.forEach(function (row, idx) {
-          row.classList.toggle('is-active', idx === currentIndex);
+        trackRows.forEach(function (row) {
+          const rowTrackIdx = parseInt(row.getAttribute('data-track'), 10);
+          row.classList.toggle('is-active', rowTrackIdx === currentIndex);
         });
 
         audio.pause();
