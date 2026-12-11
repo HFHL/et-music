@@ -2309,140 +2309,85 @@
       color: var(--ink);
     }
 
-    /* Straight 9-Cell (3x3) Tightly Flush Square Bento Album Wall */
-    .cd-shelf-viewport {
+    /* Clean 5-Track List on Borderless Stage 2 */
+    .am-queue-wrap {
       flex: 1;
       min-height: 0;
-      width: 100%;
-      position: relative;
       display: flex;
-      align-items: center;
+      flex-direction: column;
       justify-content: center;
       overflow: hidden;
     }
 
-    .cd-bento-grid {
-      width: min(100%, 520px, 58vh);
-      height: min(100%, 520px, 58vh);
-      aspect-ratio: 1 / 1;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: repeat(3, 1fr);
-      gap: 0;
-      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.68);
-    }
-
-    .cd-case {
-      position: relative;
-      border-radius: 0;
-      overflow: hidden;
-      cursor: pointer;
-      background: #14161b;
-      box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.1);
-      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 320ms ease;
-      z-index: 1;
-    }
-
-    /* 4 + 2 + 1 + 1 + 1 = 9 cells */
-    .cd-case--span4 { grid-column: 1 / 3; grid-row: 1 / 3; }
-    .cd-case--span2 { grid-column: 3 / 4; grid-row: 1 / 3; }
-    .cd-case--span1a { grid-column: 1 / 2; grid-row: 3 / 4; }
-    .cd-case--span1b { grid-column: 2 / 3; grid-row: 3 / 4; }
-    .cd-case--span1c { grid-column: 3 / 4; grid-row: 3 / 4; }
-
-    /* Subtle glass case specular reflection */
-    .cd-case::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      z-index: 3;
-      background: linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.16) 0%,
-        rgba(255, 255, 255, 0.02) 34%,
-        transparent 56%,
-        rgba(0, 0, 0, 0.2) 100%
-      );
-      pointer-events: none;
-    }
-
-    .cd-case:hover {
-      z-index: 6;
-      transform: translateY(-3px) scale(1.02);
-      box-shadow:
-        0 24px 52px rgba(0, 0, 0, 0.74),
-        0 0 0 1px rgba(255, 255, 255, 0.28);
-    }
-
-    .cd-case.is-active {
-      z-index: 5;
-      box-shadow:
-        0 22px 48px rgba(0, 0, 0, 0.72),
-        0 0 30px rgba(201, 59, 43, 0.36),
-        inset 0 0 0 2px rgba(201, 59, 43, 0.9);
-    }
-
-    .cd-case-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .cd-case:hover .cd-case-img {
-      transform: scale(1.06);
-    }
-
-    .cd-case-overlay {
-      position: absolute;
-      inset: auto 0 0 0;
-      z-index: 4;
-      padding: 26px 12px 10px 14px;
-      background: linear-gradient(180deg, rgba(13, 14, 17, 0) 0%, rgba(13, 14, 17, 0.88) 100%);
+    .am-queue-list {
+      list-style: none;
       display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
+      flex-direction: column;
       gap: 6px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
-    .cd-case--span4 .cd-case-overlay {
-      padding: 36px 18px 16px 18px;
+    .am-queue-list .track-row {
+      display: grid;
+      grid-template-columns: 44px 1fr auto;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 14px !important;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 200ms ease, border-color 200ms ease, transform 200ms ease;
     }
 
-    .cd-case--span4 .cd-case-title {
-      font-size: 22px;
+    .am-queue-list .track-row::before {
+      display: none !important;
     }
 
-    .cd-case-info {
+    .am-queue-list .track-row:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .am-queue-list .track-row.is-active {
+      background: rgba(201, 59, 43, 0.16);
+      border-color: rgba(201, 59, 43, 0.42);
+    }
+
+    .track-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      object-fit: cover;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    .track-meta {
       min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
 
-    .cd-case-num {
-      display: block;
-      font-family: var(--font-sans);
-      font-size: 10px;
-      letter-spacing: 0.18em;
-      color: var(--amber);
-      margin-bottom: 2px;
-    }
-
-    .cd-case-title {
-      display: block;
-      font-family: var(--font-serif);
-      font-size: 14px;
-      font-weight: 500;
+    .am-queue-list .track-title {
+      font-size: 16px !important;
+      line-height: 1.3 !important;
       color: var(--ink);
+    }
+
+    .track-sub {
+      font-family: var(--font-serif);
+      font-size: 12px;
+      color: rgba(234, 229, 220, 0.62);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .cd-case-dur {
+    .am-queue-list .track-dur {
       font-family: var(--font-sans);
-      font-size: 11px;
-      color: rgba(234, 229, 220, 0.72);
-      flex-shrink: 0;
+      font-size: 12px !important;
+      color: rgba(234, 229, 220, 0.68);
     }
 
     .am-footer-bar {
@@ -2933,35 +2878,25 @@
         line-height: 1.5 !important;
       }
 
-      .cd-shelf-viewport {
+      .am-queue-wrap {
         flex: 1 !important;
         min-height: 0 !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
+        justify-content: flex-start !important;
       }
 
-      .cd-bento-grid {
-        width: min(100%, 340px, 42dvh) !important;
-        height: min(100%, 340px, 42dvh) !important;
-        aspect-ratio: 1 / 1 !important;
-        gap: 0 !important;
+      .am-queue-list .track-row {
+        grid-template-columns: 38px 1fr auto !important;
+        gap: 10px !important;
+        padding: 8px 10px !important;
       }
 
-      .cd-case {
-        border-radius: 0 !important;
+      .track-thumb {
+        width: 38px !important;
+        height: 38px !important;
       }
 
-      .cd-case--span4 .cd-case-title {
-        font-size: 17px !important;
-      }
-
-      .cd-case-title {
-        font-size: 12px !important;
-      }
-
-      .cd-case-dur {
-        display: none;
+      .am-queue-list .track-title {
+        font-size: 14px !important;
       }
 
       .am-footer-bar {
@@ -3212,44 +3147,49 @@
           <p class="am-story-text" id="radioStoryText">嘎尔莫波，比山顶近，比山脚远。风会给你描绘大凉山的样子，星空下的火把一直照亮着未来。</p>
         </div>
 
-        <div class="cd-shelf-viewport" id="tracklist">
-          <div class="cd-bento-grid" id="tracklistEl">
-            <div class="cd-case cd-case--span4 track-row is-active" data-track="0" tabindex="0" role="button" aria-label="播放 伴山">
-              <img class="cd-case-img" src="https://p3.music.126.net/adZsFkB4WO0izq4wUv6VZQ==/109951171902097079.jpg" alt="伴山" />
-              <div class="cd-case-overlay">
-                <div class="cd-case-info"><span class="cd-case-num">01</span><span class="cd-case-title">伴山</span></div>
-                <span class="cd-case-dur">03:04</span>
+        <div class="am-queue-wrap" id="tracklist">
+          <ul class="am-queue-list" id="tracklistEl">
+            <li class="track-row is-active" data-track="0" tabindex="0">
+              <img class="track-thumb" src="https://p3.music.126.net/adZsFkB4WO0izq4wUv6VZQ==/109951171902097079.jpg" alt="伴山" />
+              <div class="track-meta">
+                <span class="track-title">伴山</span>
+                <span class="track-sub">嘎尔莫波 — 比山顶近，比山脚远</span>
               </div>
-            </div>
-            <div class="cd-case cd-case--span2 track-row" data-track="1" tabindex="0" role="button" aria-label="播放 不满足">
-              <img class="cd-case-img" src="https://p4.music.126.net/U4GsPKdeL2fJ_LdpAlJWJw==/109951169690630336.jpg" alt="不满足" />
-              <div class="cd-case-overlay">
-                <div class="cd-case-info"><span class="cd-case-num">02</span><span class="cd-case-title">不满足</span></div>
-                <span class="cd-case-dur">01:53</span>
+              <span class="track-dur">03:04</span>
+            </li>
+            <li class="track-row" data-track="1" tabindex="0">
+              <img class="track-thumb" src="https://p4.music.126.net/U4GsPKdeL2fJ_LdpAlJWJw==/109951169690630336.jpg" alt="不满足" />
+              <div class="track-meta">
+                <span class="track-title">不满足</span>
+                <span class="track-sub">Even when I'm with my Boo</span>
               </div>
-            </div>
-            <div class="cd-case cd-case--span1a track-row" data-track="2" tabindex="0" role="button" aria-label="播放 救赎">
-              <img class="cd-case-img" src="https://p4.music.126.net/2urvaKEAyGf1W-iPc9snVQ==/109951169995295268.jpg" alt="救赎" />
-              <div class="cd-case-overlay">
-                <div class="cd-case-info"><span class="cd-case-num">03</span><span class="cd-case-title">救赎</span></div>
-                <span class="cd-case-dur">02:48</span>
+              <span class="track-dur">01:53</span>
+            </li>
+            <li class="track-row" data-track="2" tabindex="0">
+              <img class="track-thumb" src="https://p4.music.126.net/2urvaKEAyGf1W-iPc9snVQ==/109951169995295268.jpg" alt="救赎" />
+              <div class="track-meta">
+                <span class="track-title">救赎</span>
+                <span class="track-sub">写给差点放弃音乐的那个夜晚</span>
               </div>
-            </div>
-            <div class="cd-case cd-case--span1b track-row" data-track="3" tabindex="0" role="button" aria-label="播放 惹达">
-              <img class="cd-case-img" src="https://p3.music.126.net/2urvaKEAyGf1W-iPc9snVQ==/109951169995295268.jpg" alt="惹达" />
-              <div class="cd-case-overlay">
-                <div class="cd-case-info"><span class="cd-case-num">04</span><span class="cd-case-title">惹达 (<span class="yi-inline">ꌺꄿ</span>)</span></div>
-                <span class="cd-case-dur">02:48</span>
+              <span class="track-dur">02:48</span>
+            </li>
+            <li class="track-row" data-track="3" tabindex="0">
+              <img class="track-thumb" src="https://p3.music.126.net/2urvaKEAyGf1W-iPc9snVQ==/109951169995295268.jpg" alt="惹达" />
+              <div class="track-meta">
+                <span class="track-title">惹达 (<span class="yi-inline">ꌺꄿ</span>)</span>
+                <span class="track-sub">想成为一个能撑起一片天的人</span>
               </div>
-            </div>
-            <div class="cd-case cd-case--span1c track-row" data-track="4" tabindex="0" role="button" aria-label="播放 midnight radio">
-              <img class="cd-case-img" src="https://p4.music.126.net/Hs5HMmlCSlbLYcHUqUBpGQ==/109951172310114274.jpg" alt="midnight radio" />
-              <div class="cd-case-overlay">
-                <div class="cd-case-info"><span class="cd-case-num">05</span><span class="cd-case-title">midnight radio</span></div>
-                <span class="cd-case-dur">01:53</span>
+              <span class="track-dur">02:48</span>
+            </li>
+            <li class="track-row" data-track="4" tabindex="0">
+              <img class="track-thumb" src="https://p4.music.126.net/Hs5HMmlCSlbLYcHUqUBpGQ==/109951172310114274.jpg" alt="midnight radio" />
+              <div class="track-meta">
+                <span class="track-title">midnight radio</span>
+                <span class="track-sub">凉山雷波 ⇄ 成都</span>
               </div>
-            </div>
-          </div>
+              <span class="track-dur">01:53</span>
+            </li>
+          </ul>
         </div>
 
         <div class="am-footer-bar">
