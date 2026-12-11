@@ -6,6 +6,9 @@
   <title>ET — INDEPENDENT ARTIST</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://music.163.com" />
+  <link rel="preconnect" href="https://p3.music.126.net" />
+  <link rel="preconnect" href="https://p4.music.126.net" />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+Yi&family=Noto+Serif+SC:wght@300;500;700&family=Roboto:wght@400;700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
@@ -2371,34 +2374,345 @@
       box-shadow: 0 0 12px rgba(201, 59, 43, 0.6);
     }
 
-    /* Responsive tweaks for smaller viewports */
+    /* Prevent text overflow across all viewports */
+    .hero-statement,
+    .hero-bio,
+    .album-heading,
+    .album-copy,
+    .timeline-text,
+    .am-story-text,
+    .track-title,
+    .track-sub {
+      overflow-wrap: break-word;
+      word-break: break-word;
+      max-width: 100%;
+    }
+
+    /* Responsive tweaks for mobile & narrow viewports */
     @media (max-width: 900px) {
+      .coord-header {
+        top: 14px !important;
+        left: 16px !important;
+        right: 84px !important;
+        font-size: 10px !important;
+        line-height: 1.2 !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .menu-link {
+        top: 10px !important;
+        right: 14px !important;
+        left: auto !important;
+        writing-mode: horizontal-tb !important;
+        text-orientation: initial !important;
+        border-right: none !important;
+        border-bottom: 1px solid rgba(234, 229, 220, 0.45) !important;
+        font-size: 11px !important;
+        letter-spacing: 0.14em !important;
+        padding: 4px 6px !important;
+        min-width: auto !important;
+        min-height: 32px !important;
+      }
+
+      .menu-link::after {
+        display: none;
+      }
+
+      .stage-rail {
+        right: 8px;
+        gap: 10px;
+      }
+
+      .stage-rail-btn .rail-label {
+        display: none;
+      }
+
+      /* Stage 0 (Hero) Mobile: frame ET's full profile cleanly */
+      .hero.stage-act {
+        padding: 54px 18px 168px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-end !important;
+        align-items: flex-start !important;
+      }
+
+      .hero.stage-act .hero-bg {
+        object-position: 26% 18% !important;
+      }
+
+      .hero.stage-act .hero-vignette {
+        background: linear-gradient(
+          180deg,
+          rgba(13, 14, 17, 0.25) 0%,
+          rgba(13, 14, 17, 0.22) 34%,
+          rgba(13, 14, 17, 0.86) 68%,
+          rgba(13, 14, 17, 0.97) 100%
+        ) !important;
+      }
+
+      .hero.stage-act .hero-title-block {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        width: 100% !important;
+        height: auto !important;
+        margin-top: 0 !important;
+        margin-bottom: 10px !important;
+        display: flex;
+        align-items: flex-end;
+        gap: 12px;
+      }
+
+      .hero.stage-act .title-et-mask {
+        position: relative !important;
+        top: auto !important;
+        left: 0 !important;
+        padding-right: 18px !important;
+        line-height: 0.92 !important;
+      }
+
+      .hero.stage-act .title-et {
+        font-size: clamp(64px, 19vw, 96px) !important;
+        line-height: 0.92 !important;
+        letter-spacing: 2px !important;
+        transform: scaleX(1.1) translateY(0) !important;
+      }
+
+      .hero.stage-act .title-yi {
+        position: relative !important;
+        top: auto !important;
+        right: auto !important;
+        font-size: clamp(32px, 9vw, 48px) !important;
+        line-height: 1 !important;
+      }
+
+      .hero.stage-act .scatter-1 {
+        display: none !important;
+      }
+
+      .hero.stage-act .hero-right {
+        position: relative !important;
+        top: auto !important;
+        right: auto !important;
+        width: 100% !important;
+        margin-top: 0 !important;
+      }
+
+      .hero.stage-act .hero-statement {
+        font-size: clamp(22px, 6.2vw, 28px) !important;
+        line-height: 1.25 !important;
+        margin-top: 6px !important;
+      }
+
+      .hero.stage-act .hero-bio {
+        font-size: 13px !important;
+        line-height: 1.55 !important;
+        margin-top: 8px !important;
+        width: 100% !important;
+      }
+
+      .hero.stage-act .hero-radio-note {
+        display: none !important;
+      }
+
+      /* Stage 1 (Album 《23》) Mobile: clean non-overlapping fit */
+      .album.stage-act {
+        padding: 54px 18px 164px !important;
+        align-items: center !important;
+        justify-content: center !important;
+      }
+
       .album-stage-inner {
-        grid-template-columns: 1fr;
-        gap: 20px;
+        width: 100% !important;
+        height: 100% !important;
+        grid-template-columns: 1fr !important;
+        grid-template-rows: auto 1fr !important;
+        gap: 14px !important;
+        align-content: center;
       }
+
+      .album-visual-col {
+        height: auto !important;
+        justify-content: flex-start !important;
+      }
+
+      .album.stage-act .album-sleeve-wrap {
+        width: min(170px, 42vw) !important;
+        height: min(170px, 42vw) !important;
+      }
+
+      .album.stage-act .album-numeral {
+        font-size: 46px !important;
+      }
+
+      .album.stage-act .scatter-2 {
+        width: 92px !important;
+        top: 6px !important;
+        right: 8px !important;
+      }
+
+      .album.stage-act .scatter-3,
+      .album.stage-act .scatter-4 {
+        display: none !important;
+      }
+
+      .album-narrative-col {
+        gap: 12px !important;
+        padding-right: 14px !important;
+        min-width: 0;
+      }
+
+      .album.stage-act .album-heading {
+        font-size: 19px !important;
+      }
+
+      .album.stage-act .album-copy {
+        font-size: 13px !important;
+        line-height: 1.55 !important;
+        margin-top: 6px !important;
+      }
+
+      .album.stage-act .timeline-col {
+        gap: 8px !important;
+        padding-left: 12px !important;
+      }
+
+      .album.stage-act .timeline-year {
+        font-size: 11px !important;
+      }
+
+      .album.stage-act .timeline-text {
+        font-size: 12px !important;
+        margin-top: 2px !important;
+      }
+
+      /* Player Deck Mobile: Stages 0 & 1 same compact full-width fit */
+      body[data-stage="0"] .player-deck,
+      body[data-stage="1"] .player-deck {
+        left: 14px !important;
+        bottom: 14px !important;
+        width: calc(100vw - 28px) !important;
+        padding: 12px 14px 12px !important;
+        border-radius: 20px 20px 20px 6px !important;
+      }
+
+      body[data-stage="0"] .player-deck .player-main,
+      body[data-stage="1"] .player-deck .player-main {
+        margin-top: 8px;
+        gap: 10px;
+      }
+
+      body[data-stage="0"] .player-deck .play-disc,
+      body[data-stage="1"] .player-deck .play-disc {
+        width: 54px !important;
+        height: 54px !important;
+      }
+
+      body[data-stage="0"] .player-deck .play-disc svg,
+      body[data-stage="1"] .player-deck .play-disc svg {
+        width: 18px !important;
+        height: 18px !important;
+      }
+
+      body[data-stage="0"] .player-deck .player-title,
+      body[data-stage="1"] .player-deck .player-title {
+        font-size: 16px !important;
+      }
+
+      body[data-stage="0"] .player-deck .player-subtitle,
+      body[data-stage="1"] .player-deck .player-subtitle {
+        font-size: 12px !important;
+        padding-left: 14px !important;
+        margin-top: 3px !important;
+      }
+
+      body[data-stage="0"] .player-deck .player-controls-wrap,
+      body[data-stage="1"] .player-deck .player-controls-wrap {
+        gap: 10px;
+      }
+
+      body[data-stage="0"] .player-deck .player-aux,
+      body[data-stage="1"] .player-deck .player-aux {
+        flex-direction: row !important;
+        width: auto !important;
+        gap: 6px;
+      }
+
+      /* Stage 2 (Apple Music Fullscreen) Mobile */
       body[data-stage="2"] .player-deck {
-        left: 12px;
-        bottom: 12px;
-        width: calc(100vw - 24px);
-        height: calc(100dvh - 68px);
-        padding: 20px;
-        border-radius: 22px;
+        left: 12px !important;
+        bottom: 12px !important;
+        width: calc(100vw - 24px) !important;
+        height: calc(100dvh - 60px) !important;
+        padding: 16px 14px 14px !important;
+        border-radius: 22px !important;
       }
+
       body[data-stage="2"] .player-shell {
-        grid-template-columns: 1fr;
-        gap: 18px;
+        grid-template-columns: 1fr !important;
+        gap: 14px !important;
         overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-right: 2px;
       }
+
+      body[data-stage="2"] .player-left-pane {
+        max-width: 100%;
+      }
+
       body[data-stage="2"] .am-artwork-wrap {
-        width: 180px;
-        margin-bottom: 14px;
+        width: min(168px, 42vw) !important;
+        margin-bottom: 12px !important;
+        border-radius: 16px !important;
       }
+
+      body[data-stage="2"] .player-title {
+        font-size: 22px !important;
+      }
+
+      body[data-stage="2"] .player-subtitle {
+        font-size: 13px !important;
+      }
+
+      body[data-stage="2"] .play-disc {
+        width: 58px !important;
+        height: 58px !important;
+      }
+
       body[data-stage="2"] .am-right-pane {
-        padding-left: 0;
-        border-left: none;
-        border-top: 1px solid rgba(234, 229, 220, 0.1);
-        padding-top: 16px;
+        padding-left: 0 !important;
+        border-left: none !important;
+        border-top: 1px solid rgba(234, 229, 220, 0.1) !important;
+        padding-top: 14px !important;
+        gap: 14px !important;
+      }
+
+      .am-story-text {
+        font-size: 14px !important;
+        line-height: 1.55 !important;
+      }
+
+      .am-queue-list .track-row {
+        grid-template-columns: 36px 1fr auto !important;
+        gap: 10px !important;
+        padding: 8px 10px !important;
+      }
+
+      .track-thumb {
+        width: 36px !important;
+        height: 36px !important;
+      }
+
+      .am-queue-list .track-title {
+        font-size: 14px !important;
+      }
+
+      .am-footer-bar {
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 10px;
       }
     }
   </style>
@@ -2803,7 +3117,14 @@
         if (touchStartY === null || !e.changedTouches || !e.changedTouches.length) return;
         const dy = touchStartY - e.changedTouches[0].clientY;
         touchStartY = null;
-        if (Math.abs(dy) > 42) {
+        if (Math.abs(dy) > 48) {
+          if (activeStage === 2) {
+            const shell = document.querySelector('.player-shell');
+            if (shell && shell.scrollHeight > shell.clientHeight + 4) {
+              if (dy < 0 && shell.scrollTop > 4) return;
+              if (dy > 0) return;
+            }
+          }
           goToStage(dy > 0 ? activeStage + 1 : activeStage - 1);
         }
       }, { passive: true });
@@ -2893,7 +3214,7 @@
       const CACHE_TTL_MS = 15 * 60 * 1000;
 
       const audio = new Audio();
-      audio.preload = 'metadata';
+      audio.preload = 'auto';
 
       const playBtn = document.getElementById('playBtn');
       const playIcon = document.getElementById('playIcon');
@@ -3143,7 +3464,31 @@
         updateProgressUI();
       });
 
+      // Background preload: resolve & buffer Track 0 immediately + warm all track URLs & covers
+      async function preloadAllTracks() {
+        tracks.forEach(function (t) {
+          if (t.cover) {
+            const img = new Image();
+            img.src = t.cover;
+          }
+        });
+
+        try {
+          const firstUrl = await resolveTrackUrl(tracks[0].id);
+          if (currentIndex === 0 && !loadedTrackId) {
+            audio.src = firstUrl;
+            loadedTrackId = tracks[0].id;
+            audio.load();
+          }
+        } catch (e) {}
+
+        tracks.slice(1).forEach(function (t) {
+          resolveTrackUrl(t.id).catch(function () {});
+        });
+      }
+
       updateProgressUI();
+      preloadAllTracks();
     })();
   </script>
 </body>
