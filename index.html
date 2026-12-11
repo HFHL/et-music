@@ -1915,44 +1915,138 @@
       pointer-events: none;
     }
 
+    @keyframes ambientDrift {
+      0% { transform: scale(1.06) translate3d(0, 0, 0); }
+      50% { transform: scale(1.13) translate3d(-2%, 1.5%, 0); }
+      100% { transform: scale(1.08) translate3d(2%, -1.5%, 0); }
+    }
+
+    body.is-music-playing .radio-stage.is-active .am-ambient-bg {
+      animation: ambientDrift 18s ease-in-out infinite alternate;
+    }
+
+    /* Live 4-Bar Equalizer Animation */
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 13px;
+      pointer-events: none;
+    }
+
+    .eq-bars span {
+      width: 2.5px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--amber);
+      transition: height 220ms ease, background-color 220ms ease;
+    }
+
+    body.is-music-playing .eq-bars span {
+      background: var(--ember);
+    }
+
+    body.is-music-playing .eq-bars span:nth-child(1) { animation: eq1 0.72s ease-in-out infinite; }
+    body.is-music-playing .eq-bars span:nth-child(2) { animation: eq2 0.58s ease-in-out infinite 0.12s; }
+    body.is-music-playing .eq-bars span:nth-child(3) { animation: eq3 0.82s ease-in-out infinite 0.24s; }
+    body.is-music-playing .eq-bars span:nth-child(4) { animation: eq4 0.64s ease-in-out infinite 0.08s; }
+
+    @keyframes eq1 { 0%, 100% { height: 4px; } 50% { height: 13px; } }
+    @keyframes eq2 { 0%, 100% { height: 11px; } 50% { height: 3px; } }
+    @keyframes eq3 { 0%, 100% { height: 5px; } 50% { height: 12px; } }
+    @keyframes eq4 { 0%, 100% { height: 9px; } 50% { height: 4px; } }
+
+    @keyframes coverPulse {
+      0%, 100% { box-shadow: 0 14px 36px rgba(0, 0, 0, 0.62), 0 0 0 1.5px rgba(201, 59, 43, 0.45), 0 0 22px rgba(201, 59, 43, 0.24); }
+      50% { box-shadow: 0 18px 44px rgba(0, 0, 0, 0.7), 0 0 0 2px rgba(201, 59, 43, 0.85), 0 0 36px rgba(201, 59, 43, 0.48); }
+    }
+
+    /* Cinema Subtitle Floating Lyric on Stages 0 & 1 */
+    .floating-lyric {
+      position: fixed;
+      left: 50%;
+      bottom: 32px;
+      transform: translate3d(-50%, 12px, 0);
+      z-index: 55;
+      max-width: min(560px, calc(100vw - 220px));
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(13, 14, 17, 0.56);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(234, 229, 220, 0.09);
+      font-family: var(--font-serif);
+      font-size: 14px;
+      font-weight: 300;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 420ms ease, transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.is-music-playing:not([data-stage="2"]) .floating-lyric.has-text {
+      opacity: 1;
+      transform: translate3d(-50%, 0, 0);
+    }
+
     /* =========================================
        PERSISTENT MORPHING PLAYER DECK
-       (Compact bottom-center in Stage 0 & 1, silky Apple Music Fullscreen in Stage 2)
+       (Bottom-left collapsible cover in Stage 0 & 1 → Borderless Apple Music in Stage 2)
        ========================================= */
     .player-deck {
       position: fixed !important;
       z-index: 60 !important;
-      left: 50%;
-      bottom: 26px;
-      width: 380px;
-      height: 110px;
-      background: rgba(13, 14, 17, 0.88);
+      left: 24px;
+      bottom: 24px;
+      width: 74px;
+      height: 74px;
+      background: rgba(16, 18, 22, 0.86);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(234, 229, 220, 0.13);
-      border-radius: 22px;
-      padding: 14px 18px 14px;
+      border: 1px solid rgba(234, 229, 220, 0.16);
+      border-radius: 18px;
+      padding: 0;
       opacity: 1 !important;
-      transform: translate3d(-50%, 0, 0);
-      transform-origin: center bottom;
-      box-shadow: 0 20px 54px rgba(0, 0, 0, 0.56);
+      transform: translate3d(0, 0, 0);
+      transform-origin: left bottom;
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.6);
       transition:
-        width 920ms cubic-bezier(0.22, 1, 0.36, 1),
-        height 920ms cubic-bezier(0.22, 1, 0.36, 1),
-        bottom 920ms cubic-bezier(0.22, 1, 0.36, 1),
-        padding 860ms cubic-bezier(0.22, 1, 0.36, 1),
-        border-radius 860ms cubic-bezier(0.22, 1, 0.36, 1),
-        background-color 780ms ease,
-        border-color 780ms ease,
-        box-shadow 860ms ease !important;
+        left 720ms cubic-bezier(0.22, 1, 0.36, 1),
+        bottom 720ms cubic-bezier(0.22, 1, 0.36, 1),
+        width 640ms cubic-bezier(0.22, 1, 0.36, 1),
+        height 640ms cubic-bezier(0.22, 1, 0.36, 1),
+        padding 580ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-radius 580ms cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 620ms ease,
+        border-color 620ms ease,
+        box-shadow 640ms ease !important;
       overflow: hidden;
-      will-change: width, height, bottom, border-radius;
+      will-change: left, bottom, width, height, border-radius;
+    }
+
+    body.is-music-playing:not([data-stage="2"]) .player-deck:not(.is-expanded) {
+      animation: coverPulse 2.4s ease-in-out infinite;
+    }
+
+    /* Expanded compact horizontal deck on Stages 0 & 1 */
+    body:not([data-stage="2"]) .player-deck.is-expanded {
+      width: 400px;
+      height: 98px;
+      padding: 10px 14px 10px 10px;
+      border-radius: 20px;
+      background: rgba(16, 18, 22, 0.9);
+      border-color: rgba(234, 229, 220, 0.16);
     }
 
     @keyframes amContentReveal {
       from {
         opacity: 0;
-        transform: translate3d(0, 16px, 0) scale(0.97);
+        transform: translate3d(0, 14px, 0) scale(0.98);
       }
       to {
         opacity: 1;
@@ -1960,7 +2054,172 @@
       }
     }
 
-    /* Mobile-only half-collapsed mini cover & sheet handle */
+    /* Cover Dock Box (Stages 0 & 1: Album Cover + Play/Pause Overlay + Expand Toggle) */
+    .cover-dock-box {
+      position: relative;
+      width: 74px;
+      height: 74px;
+      border-radius: 16px;
+      overflow: hidden;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: width 500ms cubic-bezier(0.22, 1, 0.36, 1), height 500ms cubic-bezier(0.22, 1, 0.36, 1), border-radius 500ms ease;
+    }
+
+    body:not([data-stage="2"]) .player-deck.is-expanded .cover-dock-box {
+      width: 74px;
+      height: 74px;
+      border-radius: 13px;
+    }
+
+    .mini-thumb {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 600ms ease, filter 300ms ease;
+    }
+
+    body.is-music-playing .cover-dock-box .mini-thumb {
+      transform: scale(1.06);
+    }
+
+    .cover-play-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(13, 14, 17, 0.32);
+      transition: background-color 220ms ease;
+    }
+
+    .cover-play-overlay:hover {
+      background: rgba(13, 14, 17, 0.48);
+    }
+
+    .cover-play-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(13, 14, 17, 0.68);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 200ms ease, background-color 200ms ease;
+    }
+
+    .cover-play-circle:hover {
+      transform: scale(1.08);
+      background: rgba(201, 59, 43, 0.9);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .cover-play-circle svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .cover-eq-corner {
+      position: absolute;
+      left: 7px;
+      bottom: 6px;
+      z-index: 4;
+      opacity: 0;
+      transition: opacity 260ms ease;
+    }
+
+    body.is-music-playing .cover-eq-corner {
+      opacity: 1;
+    }
+
+    .dock-expand-btn {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      z-index: 6;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(13, 14, 17, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 240ms ease, background-color 200ms ease;
+    }
+
+    .dock-expand-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+      transform: scale(1.1);
+    }
+
+    .dock-expand-btn svg {
+      width: 12px;
+      height: 12px;
+      transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body:not([data-stage="2"]) .player-deck.is-expanded .dock-expand-btn svg {
+      transform: rotate(180deg);
+    }
+
+    /* Hide expanded text/controls while collapsed on Stages 0 & 1 */
+    body:not([data-stage="2"]) .player-deck:not(.is-expanded) .player-track-info,
+    body:not([data-stage="2"]) .player-deck:not(.is-expanded) .player-controls-wrap,
+    body:not([data-stage="2"]) .player-deck:not(.is-expanded) .player-progress-row {
+      display: none !important;
+    }
+
+    /* When expanded on Stages 0 & 1: hide big play-disc (play is right on the cover!) */
+    body:not([data-stage="2"]) .player-deck.is-expanded .play-disc {
+      display: none !important;
+    }
+
+    body:not([data-stage="2"]) .player-deck.is-expanded .player-left-pane {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      grid-template-rows: auto auto;
+      column-gap: 12px;
+      row-gap: 6px;
+      align-items: center;
+    }
+
+    body:not([data-stage="2"]) .player-deck.is-expanded .player-main {
+      display: contents;
+    }
+
+    body:not([data-stage="2"]) .player-deck.is-expanded .cover-dock-box {
+      grid-column: 1 / 2;
+      grid-row: 1 / 3;
+    }
+
+    body:not([data-stage="2"]) .player-deck.is-expanded .player-track-info {
+      grid-column: 2 / 3;
+      grid-row: 1 / 2;
+      padding-right: 78px;
+    }
+
+    body:not([data-stage="2"]) .player-deck.is-expanded .player-controls-wrap {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      gap: 6px;
+    }
+
+    body:not([data-stage="2"]) .player-deck.is-expanded .player-progress-row {
+      grid-column: 2 / 3;
+      grid-row: 2 / 3;
+      margin-top: 0;
+    }
+
+    /* Mobile-only sheet handle */
     .player-sheet-handle {
       display: none;
       width: 40px;
@@ -1970,16 +2229,6 @@
       margin: 0 auto 10px;
       flex-shrink: 0;
       cursor: pointer;
-    }
-
-    .mini-thumb {
-      display: none;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      object-fit: cover;
-      flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
     }
 
     .player-shell {
@@ -2026,8 +2275,6 @@
       justify-content: space-between;
       height: 100%;
       min-height: 0;
-      padding-left: 3.5vw;
-      border-left: 1px solid rgba(234, 229, 220, 0.1);
     }
 
     .player-deck .player-main {
@@ -2057,7 +2304,7 @@
     }
 
     .player-deck .player-title {
-      font-size: 17px;
+      font-size: 16px;
       line-height: 1.2;
       transition: font-size 760ms cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -2065,8 +2312,8 @@
     .player-deck .player-subtitle {
       font-size: 12px;
       line-height: 1.35;
-      padding-left: 15px;
-      margin-top: 3px;
+      padding-left: 14px;
+      margin-top: 2px;
       transition: font-size 760ms ease, opacity 500ms ease;
     }
 
@@ -2081,34 +2328,23 @@
     }
 
     .player-deck .player-controls-wrap {
-      gap: 10px;
+      gap: 8px;
     }
 
     .player-deck .player-aux {
       width: auto;
       flex-direction: row;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .am-prev-btn {
       display: none;
     }
 
-    /* Stage 1: EXACT SAME COMPACT CENTERED SIZE as Stage 0 */
-    body[data-stage="1"] .player-deck {
-      left: 50%;
-      bottom: 26px;
-      width: 380px;
-      height: 110px;
-      background: rgba(13, 14, 17, 0.9);
-      border-color: rgba(200, 155, 84, 0.22);
-      border-radius: 22px;
-    }
-
     /* Stage 2: Borderless Fullscreen Canvas directly on living blurred background */
     body[data-stage="2"] .player-deck {
-      left: 50%;
+      left: 0;
       bottom: 0;
       width: 100vw;
       height: 100vh;
@@ -2120,6 +2356,90 @@
       -webkit-backdrop-filter: none;
       border-color: transparent;
       box-shadow: none;
+    }
+
+    body[data-stage="2"] .cover-dock-box {
+      display: none;
+    }
+
+    /* Stage 2 Right Pane Segmented Switch: 曲目 / 歌词 */
+    .am-pane-tabs {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-shrink: 0;
+    }
+
+    .am-tab-btn {
+      position: relative;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      color: rgba(234, 229, 220, 0.45);
+      padding-bottom: 6px;
+      transition: color 220ms ease;
+    }
+
+    .am-tab-btn:hover {
+      color: rgba(234, 229, 220, 0.8);
+    }
+
+    .am-tab-btn.is-active {
+      color: var(--ink);
+    }
+
+    .am-tab-btn.is-active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--ember);
+      border-radius: 2px;
+    }
+
+    /* Apple Music Synced Lyrics Panel */
+    .am-lyrics-wrap {
+      display: none;
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 24px 8px 48px 0;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 86%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 86%, transparent 100%);
+    }
+
+    .am-right-pane.is-lyrics-mode .am-queue-wrap {
+      display: none !important;
+    }
+
+    .am-right-pane.is-lyrics-mode .am-lyrics-wrap {
+      display: block !important;
+    }
+
+    .lyric-line {
+      font-family: var(--font-serif);
+      font-size: clamp(18px, 1.65vw, 24px);
+      line-height: 1.55;
+      font-weight: 300;
+      color: rgba(234, 229, 220, 0.32);
+      padding: 10px 0;
+      cursor: pointer;
+      transform-origin: left center;
+      transition: color 320ms ease, transform 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease;
+    }
+
+    .lyric-line:hover {
+      color: rgba(234, 229, 220, 0.72);
+    }
+
+    .lyric-line.is-current {
+      color: var(--ink);
+      font-weight: 500;
+      transform: scale(1.04);
+      text-shadow: 0 4px 22px rgba(201, 59, 43, 0.32);
     }
 
     body[data-stage="2"] .player-shell {
@@ -2691,75 +3011,64 @@
         margin-top: 2px !important;
       }
 
-      /* Mobile Player Stages 0 & 1: Sleek Half-Collapsed Mini-Player Pill (Apple Music Style) */
-      body[data-stage="0"] .player-deck,
-      body[data-stage="1"] .player-deck {
+      /* Mobile Player Stages 0 & 1: Bottom-Left Collapsible Cover Dock */
+      body[data-stage="0"] .player-deck:not(.is-expanded),
+      body[data-stage="1"] .player-deck:not(.is-expanded) {
+        left: 16px !important;
+        bottom: max(16px, env(safe-area-inset-bottom)) !important;
+        width: 64px !important;
+        height: 64px !important;
+        transform: none !important;
+        padding: 0 !important;
+        border-radius: 16px !important;
+      }
+
+      body[data-stage="0"] .player-deck:not(.is-expanded) .cover-dock-box,
+      body[data-stage="1"] .player-deck:not(.is-expanded) .cover-dock-box {
+        width: 64px !important;
+        height: 64px !important;
+        border-radius: 16px !important;
+      }
+
+      body[data-stage="0"] .player-deck.is-expanded,
+      body[data-stage="1"] .player-deck.is-expanded {
         left: 14px !important;
         bottom: max(14px, env(safe-area-inset-bottom)) !important;
         width: calc(100vw - 28px) !important;
-        height: 64px !important;
+        height: 88px !important;
         transform: none !important;
-        padding: 10px 12px 10px 12px !important;
-        border-radius: 999px !important;
-        background: rgba(20, 22, 27, 0.88) !important;
-        border-color: rgba(234, 229, 220, 0.14) !important;
-        box-shadow: 0 14px 38px rgba(0, 0, 0, 0.56) !important;
-        cursor: pointer;
+        padding: 8px 12px 8px 8px !important;
+        border-radius: 18px !important;
       }
 
-      body[data-stage="0"] .player-deck .player-shell,
-      body[data-stage="1"] .player-deck .player-shell {
-        display: flex !important;
-        align-items: center;
-        justify-content: center;
-        height: 100%;
+      body[data-stage="0"] .player-deck.is-expanded .cover-dock-box,
+      body[data-stage="1"] .player-deck.is-expanded .cover-dock-box {
+        width: 68px !important;
+        height: 68px !important;
       }
 
-      body[data-stage="0"] .player-deck .player-top-label,
-      body[data-stage="1"] .player-deck .player-top-label,
-      body[data-stage="0"] .player-deck .player-progress-row,
-      body[data-stage="1"] .player-deck .player-progress-row,
-      body[data-stage="0"] .player-deck .player-aux,
-      body[data-stage="1"] .player-deck .player-aux {
-        display: none !important;
+      body[data-stage="0"] .player-deck.is-expanded .player-left-pane,
+      body[data-stage="1"] .player-deck.is-expanded .player-left-pane {
+        grid-template-columns: 68px 1fr !important;
       }
 
-      body[data-stage="0"] .player-deck .mini-thumb,
-      body[data-stage="1"] .player-deck .mini-thumb {
-        display: block !important;
+      .floating-lyric {
+        bottom: max(22px, env(safe-area-inset-bottom));
+        left: 92px;
+        right: 16px;
+        transform: translate3d(0, 10px, 0);
+        max-width: none;
+        text-align: left;
+        font-size: 12px;
+        padding: 6px 12px;
       }
 
-      body[data-stage="0"] .player-deck .player-main,
-      body[data-stage="1"] .player-deck .player-main {
-        margin-top: 0 !important;
-        width: 100%;
-        gap: 12px;
-        align-items: center;
+      body.is-music-playing:not([data-stage="2"]) .floating-lyric.has-text {
+        transform: translate3d(0, 0, 0);
       }
 
-      body[data-stage="0"] .player-deck .play-disc,
-      body[data-stage="1"] .player-deck .play-disc {
-        width: 42px !important;
-        height: 42px !important;
-      }
-
-      body[data-stage="0"] .player-deck .play-disc svg,
-      body[data-stage="1"] .player-deck .play-disc svg {
-        width: 16px !important;
-        height: 16px !important;
-      }
-
-      body[data-stage="0"] .player-deck .player-title,
-      body[data-stage="1"] .player-deck .player-title {
-        font-size: 15px !important;
-        font-weight: 500;
-      }
-
-      body[data-stage="0"] .player-deck .player-subtitle,
-      body[data-stage="1"] .player-deck .player-subtitle {
-        font-size: 11px !important;
-        padding-left: 14px !important;
-        margin-top: 2px !important;
+      body.is-music-playing:not([data-stage="2"]) .player-deck.is-expanded ~ .floating-lyric {
+        opacity: 0 !important;
       }
 
       /* Mobile Stage 2: Borderless Pinned Top Player + Horizontal Slow-Gliding CD Counter */
@@ -2802,12 +3111,24 @@
         display: none !important;
       }
 
-      body[data-stage="2"] .mini-thumb {
+      body[data-stage="2"] .cover-dock-box {
         display: block !important;
-        width: 72px !important;
-        height: 72px !important;
+        width: 68px !important;
+        height: 68px !important;
         border-radius: 14px !important;
         box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+      }
+
+      body[data-stage="2"] .cover-play-overlay,
+      body[data-stage="2"] .dock-expand-btn {
+        display: none !important;
+      }
+
+      body[data-stage="2"] .mini-thumb {
+        display: block !important;
+        width: 100% !important;
+        height: 100% !important;
+        border-radius: 14px !important;
       }
 
       body[data-stage="2"] .player-main {
@@ -3070,12 +3391,33 @@
         </div>
 
         <div class="player-main">
-          <img
-            class="mini-thumb"
-            id="miniThumb"
-            src="https://p3.music.126.net/adZsFkB4WO0izq4wUv6VZQ==/109951171902097079.jpg"
-            alt="当前曲目封面"
-          />
+          <div class="cover-dock-box" id="coverDockBox">
+            <img
+              class="mini-thumb"
+              id="miniThumb"
+              src="https://p3.music.126.net/adZsFkB4WO0izq4wUv6VZQ==/109951171902097079.jpg"
+              alt="当前曲目封面"
+            />
+            <div class="cover-play-overlay">
+              <button type="button" class="cover-play-circle" id="coverPlayBtn" aria-label="播放或暂停">
+                <svg id="coverPlayIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="8,5 19,12 8,19" />
+                </svg>
+                <svg id="coverPauseIcon" viewBox="0 0 24 24" fill="currentColor" style="display:none" aria-hidden="true">
+                  <rect x="6" y="5" width="4" height="14" />
+                  <rect x="14" y="5" width="4" height="14" />
+                </svg>
+              </button>
+            </div>
+            <div class="eq-bars cover-eq-corner" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <button type="button" class="dock-expand-btn" id="dockExpandBtn" aria-label="展开或收起播放器">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 6 15 12 9 18" />
+              </svg>
+            </button>
+          </div>
           <div class="player-track-info">
             <div class="player-track-head">
               <span class="player-dot" id="playerDot" aria-hidden="true"></span>
@@ -3140,11 +3482,16 @@
         </div>
       </div>
 
-      <!-- RIGHT PANE: STORY NOTE & AUTO-GLIDING CD JEWEL-CASE COUNTER -->
-      <div class="am-right-pane">
+      <!-- RIGHT PANE: STORY NOTE, TRACKS / SYNCED LYRICS SWITCH -->
+      <div class="am-right-pane" id="amRightPane">
         <div class="am-story-block">
           <div class="am-story-kicker" id="radioStoryKicker">TRACK NOTE · 01</div>
           <p class="am-story-text" id="radioStoryText">嘎尔莫波，比山顶近，比山脚远。风会给你描绘大凉山的样子，星空下的火把一直照亮着未来。</p>
+        </div>
+
+        <div class="am-pane-tabs" role="tablist" aria-label="视图切换">
+          <button type="button" class="am-tab-btn is-active" id="tabTracks" role="tab" aria-selected="true">曲目</button>
+          <button type="button" class="am-tab-btn" id="tabLyrics" role="tab" aria-selected="false">歌词</button>
         </div>
 
         <div class="am-queue-wrap" id="tracklist">
@@ -3192,6 +3539,8 @@
           </ul>
         </div>
 
+        <div class="am-lyrics-wrap" id="amLyricsView" aria-label="实时同步歌词"></div>
+
         <div class="am-footer-bar">
           <div class="am-footer-links">
             <a href="https://music.163.com/#/artist?id=52893692" target="_blank" rel="noopener noreferrer">NETEASE CLOUD ↗</a>
@@ -3201,6 +3550,9 @@
       </div>
     </div>
   </div>
+
+  <!-- CINEMA SUBTITLE FLOATING LYRIC (VISIBLE ON STAGES 0 & 1 WHILE PLAYING) -->
+  <div class="floating-lyric" id="floatingLyric" aria-live="polite"></div>
 
   <script>
     (function () {
@@ -3264,10 +3616,12 @@
       // Wheel / Trackpad inertia-safe handler (no page scroll, pure morphing)
       window.addEventListener('wheel', function (e) {
         if (activeStage === 2) {
-          const queueList = document.getElementById('tracklistEl');
-          if (queueList && queueList.contains(e.target) && queueList.scrollHeight > queueList.clientHeight + 2) {
-            if (e.deltaY > 0 && queueList.scrollTop + queueList.clientHeight < queueList.scrollHeight - 2) return;
-            if (e.deltaY < 0 && queueList.scrollTop > 2) return;
+          const scrollBox = document.getElementById('amRightPane') && document.getElementById('amRightPane').classList.contains('is-lyrics-mode')
+            ? document.getElementById('amLyricsView')
+            : document.getElementById('tracklistEl');
+          if (scrollBox && scrollBox.contains(e.target) && scrollBox.scrollHeight > scrollBox.clientHeight + 2) {
+            if (e.deltaY > 0 && scrollBox.scrollTop + scrollBox.clientHeight < scrollBox.scrollHeight - 2) return;
+            if (e.deltaY < 0 && scrollBox.scrollTop > 2) return;
           }
         }
         e.preventDefault();
@@ -3329,17 +3683,45 @@
         }
       }, { passive: true });
 
-      // Tap half-collapsed mobile mini-pill to open Stage 2; tap sheet handle to close back to Stage 1
+      // Collapsible bottom-left dock toggle (Stages 0 & 1) + Stage 2 sheet handle
       const playerDeckEl = document.getElementById('playerDeck');
       const playerSheetHandle = document.getElementById('playerSheetHandle');
-      if (playerDeckEl) {
-        playerDeckEl.addEventListener('click', function (e) {
-          if (window.innerWidth <= 900 && activeStage !== 2) {
-            if (e.target.closest('button') || e.target.closest('a') || e.target.closest('.scrub-bar')) return;
-            goToStage(2);
-          }
+      const dockExpandBtn = document.getElementById('dockExpandBtn');
+      const coverDockBox = document.getElementById('coverDockBox');
+
+      function toggleDockExpanded(forceState) {
+        if (!playerDeckEl || activeStage === 2) return;
+        if (typeof forceState === 'boolean') {
+          playerDeckEl.classList.toggle('is-expanded', forceState);
+        } else {
+          playerDeckEl.classList.toggle('is-expanded');
+        }
+      }
+
+      if (dockExpandBtn) {
+        dockExpandBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          toggleDockExpanded();
         });
       }
+
+      if (coverDockBox) {
+        coverDockBox.addEventListener('click', function (e) {
+          if (activeStage === 2) return;
+          if (e.target.closest('#coverPlayBtn') || e.target.closest('#dockExpandBtn')) return;
+          toggleDockExpanded();
+        });
+      }
+
+      // Click outside expanded dock on Stages 0 & 1 to collapse cleanly
+      document.addEventListener('click', function (e) {
+        if (activeStage !== 2 && playerDeckEl && playerDeckEl.classList.contains('is-expanded')) {
+          if (!playerDeckEl.contains(e.target)) {
+            toggleDockExpanded(false);
+          }
+        }
+      });
+
       if (playerSheetHandle) {
         playerSheetHandle.addEventListener('click', function () {
           goToStage(1);
@@ -3436,6 +3818,9 @@
       const playBtn = document.getElementById('playBtn');
       const playIcon = document.getElementById('playIcon');
       const pauseIcon = document.getElementById('pauseIcon');
+      const coverPlayBtn = document.getElementById('coverPlayBtn');
+      const coverPlayIcon = document.getElementById('coverPlayIcon');
+      const coverPauseIcon = document.getElementById('coverPauseIcon');
       const repeatBtn = document.getElementById('repeatBtn');
       const prevBtn = document.getElementById('prevBtn');
       const nextBtn = document.getElementById('nextBtn');
@@ -3443,6 +3828,125 @@
       const amArtworkImg = document.getElementById('amArtworkImg');
       const miniThumb = document.getElementById('miniThumb');
       const amAmbientBg = document.getElementById('amAmbientBg');
+      const amRightPane = document.getElementById('amRightPane');
+      const tabTracks = document.getElementById('tabTracks');
+      const tabLyrics = document.getElementById('tabLyrics');
+      const amLyricsView = document.getElementById('amLyricsView');
+      const floatingLyric = document.getElementById('floatingLyric');
+
+      // Synced LRC Lyrics state
+      let lyricsStore = {};
+      let parsedLyrics = [];
+      let activeLyricIdx = -1;
+
+      function parseLrc(lrcText) {
+        if (!lrcText) return [];
+        const lines = [];
+        const regex = /\[(\d{1,2}):(\d{2})(?:\.(\d{1,3}))?\]/g;
+        lrcText.split('\n').forEach(function (raw) {
+          const text = raw.replace(regex, '').trim();
+          if (!text) return;
+          let match;
+          regex.lastIndex = 0;
+          while ((match = regex.exec(raw)) !== null) {
+            const min = parseInt(match[1], 10);
+            const sec = parseInt(match[2], 10);
+            const ms = match[3] ? parseInt(match[3].padEnd(3, '0'), 10) : 0;
+            lines.push({ time: min * 60 + sec + ms / 1000, text: text });
+          }
+        });
+        lines.sort(function (a, b) { return a.time - b.time; });
+        return lines;
+      }
+
+      function renderLyricsForTrack(trackId) {
+        parsedLyrics = parseLrc(lyricsStore[String(trackId)] || '');
+        activeLyricIdx = -1;
+        if (floatingLyric) {
+          floatingLyric.textContent = '';
+          floatingLyric.classList.remove('has-text');
+        }
+        if (!amLyricsView) return;
+        if (!parsedLyrics.length) {
+          amLyricsView.innerHTML = '<div class="lyric-line is-current">暂无同步歌词</div>';
+          return;
+        }
+        amLyricsView.innerHTML = parsedLyrics.map(function (item, idx) {
+          return '<div class="lyric-line" data-lrc-idx="' + idx + '">' +
+            item.text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') +
+            '</div>';
+        }).join('');
+        amLyricsView.scrollTop = 0;
+      }
+
+      function updateSyncedLyrics(currentSec) {
+        if (!parsedLyrics.length) return;
+        let idx = -1;
+        for (let i = 0; i < parsedLyrics.length; i++) {
+          if (currentSec + 0.15 >= parsedLyrics[i].time) {
+            idx = i;
+          } else {
+            break;
+          }
+        }
+        if (idx === activeLyricIdx) return;
+        activeLyricIdx = idx;
+
+        if (floatingLyric) {
+          const txt = idx >= 0 ? parsedLyrics[idx].text : '';
+          floatingLyric.textContent = txt;
+          floatingLyric.classList.toggle('has-text', !!txt);
+        }
+
+        if (amLyricsView) {
+          const nodes = amLyricsView.querySelectorAll('.lyric-line');
+          nodes.forEach(function (node, nIdx) {
+            node.classList.toggle('is-current', nIdx === idx);
+          });
+          if (idx >= 0 && nodes[idx] && amRightPane && amRightPane.classList.contains('is-lyrics-mode')) {
+            nodes[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+      }
+
+      if (amLyricsView) {
+        amLyricsView.addEventListener('click', function (e) {
+          const lineEl = e.target.closest('.lyric-line');
+          if (!lineEl) return;
+          const lIdx = parseInt(lineEl.getAttribute('data-lrc-idx'), 10);
+          if (!Number.isNaN(lIdx) && parsedLyrics[lIdx]) {
+            const tSec = parsedLyrics[lIdx].time;
+            elapsed = tSec;
+            if (loadedTrackId === tracks[currentIndex].id && Number.isFinite(audio.duration)) {
+              audio.currentTime = tSec;
+            } else {
+              pendingSeekTime = tSec;
+            }
+            if (!isPlaying) setPlaying(true);
+            updateProgressUI();
+            updateSyncedLyrics(tSec);
+          }
+        });
+      }
+
+      if (tabTracks && tabLyrics && amRightPane) {
+        tabTracks.addEventListener('click', function () {
+          amRightPane.classList.remove('is-lyrics-mode');
+          tabTracks.classList.add('is-active');
+          tabTracks.setAttribute('aria-selected', 'true');
+          tabLyrics.classList.remove('is-active');
+          tabLyrics.setAttribute('aria-selected', 'false');
+        });
+        tabLyrics.addEventListener('click', function () {
+          amRightPane.classList.add('is-lyrics-mode');
+          tabLyrics.classList.add('is-active');
+          tabLyrics.setAttribute('aria-selected', 'true');
+          tabTracks.classList.remove('is-active');
+          tabTracks.setAttribute('aria-selected', 'false');
+          const cur = amLyricsView && amLyricsView.querySelector('.lyric-line.is-current');
+          if (cur) cur.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      }
       const playerDot = document.getElementById('playerDot');
       const playerTitle = document.getElementById('playerTitle');
       const playerSubtitle = document.getElementById('playerSubtitle');
@@ -3479,8 +3983,11 @@
 
       function syncPlayButtonUI(playing) {
         isPlaying = playing;
+        document.body.classList.toggle('is-music-playing', isPlaying);
         playIcon.style.display = isPlaying ? 'none' : 'block';
         pauseIcon.style.display = isPlaying ? 'block' : 'none';
+        if (coverPlayIcon) coverPlayIcon.style.display = isPlaying ? 'none' : 'block';
+        if (coverPauseIcon) coverPauseIcon.style.display = isPlaying ? 'block' : 'none';
         playerDot.classList.toggle('is-playing', isPlaying);
         if (amArtworkWrap) amArtworkWrap.classList.toggle('is-playing', isPlaying);
       }
@@ -3586,6 +4093,7 @@
         if (amAmbientBg && t.cover) {
           amAmbientBg.style.backgroundImage = "url('" + t.cover + "')";
         }
+        renderLyricsForTrack(t.id);
 
         trackRows.forEach(function (row) {
           const rowTrackIdx = parseInt(row.getAttribute('data-track'), 10);
@@ -3614,6 +4122,7 @@
       audio.addEventListener('timeupdate', function () {
         elapsed = audio.currentTime || 0;
         updateProgressUI();
+        updateSyncedLyrics(elapsed);
       });
 
       audio.addEventListener('ended', function () {
@@ -3645,6 +4154,13 @@
       playBtn.addEventListener('click', function () {
         setPlaying(!isPlaying);
       });
+
+      if (coverPlayBtn) {
+        coverPlayBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          setPlaying(!isPlaying);
+        });
+      }
 
       repeatBtn.addEventListener('click', function () {
         isRepeat = !isRepeat;
@@ -3687,8 +4203,16 @@
         updateProgressUI();
       });
 
-      // Background preload: resolve & buffer Track 0 immediately + warm all track URLs & covers
+      // Background preload: load synced lyrics + resolve & buffer Track 0 immediately + warm all tracks
       async function preloadAllTracks() {
+        fetch('./assets/lyrics.json')
+          .then(function (r) { return r.ok ? r.json() : {}; })
+          .then(function (data) {
+            lyricsStore = data || {};
+            renderLyricsForTrack(tracks[currentIndex].id);
+          })
+          .catch(function () {});
+
         tracks.forEach(function (t) {
           if (t.cover) {
             const img = new Image();
