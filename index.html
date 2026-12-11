@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ET · 呃特 — BLACK STAR · INDEPENDENT ARTIST</title>
+  <title>ET — INDEPENDENT ARTIST</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+Yi&family=Noto+Serif+SC:wght@300;500;700&family=Roboto:wght@400;700;900&display=swap" rel="stylesheet" />
@@ -176,7 +176,7 @@
       position: absolute;
       top: calc(144 * var(--u));
       left: calc(14 * var(--u));
-      width: calc(440 * var(--u));
+      width: calc(580 * var(--u));
       height: calc(280 * var(--u));
       z-index: 15;
       pointer-events: none;
@@ -185,7 +185,8 @@
     .title-et-mask {
       position: absolute;
       top: 0;
-      left: calc(-23 * var(--u));
+      left: 0;
+      padding-right: calc(96 * var(--u));
       overflow: hidden;
       line-height: calc(246 * var(--u));
     }
@@ -196,15 +197,15 @@
       font-size: calc(288 * var(--u));
       line-height: calc(246 * var(--u));
       font-weight: 400;
-      letter-spacing: calc(-11.5 * var(--u));
+      letter-spacing: calc(4 * var(--u));
       color: var(--ink);
       transform-origin: left bottom;
-      transform: scaleX(0.72) translateY(105%);
+      transform: scaleX(1.12) translateY(105%);
       transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1) 400ms;
     }
 
     .hero.is-ready .title-et {
-      transform: scaleX(0.72) translateY(0);
+      transform: scaleX(1.12) translateY(0);
     }
 
     .title-yi {
@@ -1652,7 +1653,7 @@
         stroke-dashoffset: 0 !important;
       }
       .title-et {
-        transform: scaleX(0.72) !important;
+        transform: scaleX(1.12) !important;
       }
       .scatter-2 { transform: rotate(4deg) !important; }
       .scatter-3 { transform: rotate(-5deg) !important; }
@@ -2407,7 +2408,6 @@
   <!-- PERSISTENT GLOBAL COORDINATES & STAGE RAIL -->
   <header class="coord-header">
     <span>28°N · 凉山雷波 ⇄ 成都</span>
-    <span>BLACK STAR · INDEPENDENT ARTIST</span>
   </header>
 
   <button type="button" class="menu-link" id="menuJumpBtn" aria-label="前往频段点歌台">FM 23.0</button>
@@ -2440,12 +2440,11 @@
       <div class="hero-vignette" aria-hidden="true"></div>
     </div>
 
-    <div class="hero-title-block" aria-label="ET 呃特 惹达">
+    <div class="hero-title-block" aria-label="ET 惹达">
       <div class="title-et-mask">
         <span class="title-et">ET</span>
       </div>
       <span class="title-yi" aria-hidden="true">ꌺꄿ</span>
-      <span class="title-cn">呃特</span>
     </div>
 
     <div class="scatter-1">
@@ -2692,7 +2691,7 @@
         </div>
 
         <div class="am-footer-bar">
-          <span>ET · 呃特 · BLACK STAR</span>
+          <span>ET · 28°N LIANGSHAN</span>
           <div class="am-footer-links">
             <a href="https://music.163.com/#/artist?id=52893692" target="_blank" rel="noopener noreferrer">NETEASE CLOUD ↗</a>
             <a href="mailto:contact@blackstar.music">CONTACT</a>
